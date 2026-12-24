@@ -1,26 +1,38 @@
-from dataclasses import dataclass
+# DAY 1 - STUDENT 2
+# DOMAIN MODELS
 
-@dataclass
+# 1. STUDENT CLASS
 class Student:
-    student_id: str
-    name: str
-    phone: str = ""
+    def __init__(self, student_id, name, branch):
+        self.student_id = student_id
+        self.name = name
+        self.branch = branch
 
-@dataclass
+
+# 2. ROOM CLASS
 class Room:
-    room_id: str
-    capacity: int
+    def __init__(self, room_id, capacity):
+        self.room_id = room_id
+        self.capacity = capacity
+        self.occupied = 0
 
-@dataclass
+    def available_beds(self):
+        return self.capacity - self.occupied
+
+
+# 3. ALLOCATION CLASS
 class Allocation:
-    allocation_id: int
-    student_id: str
-    room_id: str
-    active: bool
+    def __init__(self, allocation_id, student_id, room_id):
+        self.allocation_id = allocation_id
+        self.student_id = student_id
+        self.room_id = room_id
+        self.status = "Active"
 
-@dataclass
+
+# 4. COMPLAINT CLASS
 class Complaint:
-    complaint_id: str
-    student_id: str
-    description: str
-    status: str = "open"
+    def __init__(self, complaint_id, student_id, description):
+        self.complaint_id = complaint_id
+        self.student_id = student_id
+        self.description = description
+        self.status = "Pending"
